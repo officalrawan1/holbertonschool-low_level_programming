@@ -7,13 +7,13 @@
  */
 void free_list(list_t *head)
 {
-	list_t *next_node;
+	list_t *temp;
 
 	while (head != NULL)
 	{
-		next_node = head->next;
+		temp = head->next;
 		free(head->str);
 		free(head);
-		head = next_node;
+		head = temp;
 	}
 }

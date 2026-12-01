@@ -1,3 +1,2 @@
 # Singly Linked Lists
-
-C implementation of singly linked lists.
+C singly linked list implementations.

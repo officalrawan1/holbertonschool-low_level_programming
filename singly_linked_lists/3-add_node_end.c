@@ -7,40 +7,39 @@
  * @head: pointer to the head
  * @str: string to duplicate
  *
- * Return: new node or NULL
+ * Return: address of new node, or NULL
  */
 list_t *add_node_end(list_t **head, const char *str)
 {
-	list_t *new_node, *current;
+	list_t *new, *last;
 
 	if (head == NULL || str == NULL)
 		return (NULL);
 
-	new_node = malloc(sizeof(list_t));
-	if (new_node == NULL)
+	new = malloc(sizeof(list_t));
+	if (new == NULL)
 		return (NULL);
 
-	new_node->str = strdup(str);
-	if (new_node->str == NULL)
+	new->str = strdup(str);
+	if (new->str == NULL)
 	{
-		free(new_node);
+		free(new);
 		return (NULL);
 	}
 
-	new_node->len = strlen(str);
-	new_node->next = NULL;
+	new->len = strlen(str);
+	new->next = NULL;
 
 	if (*head == NULL)
 	{
-		*head = new_node;
-		return (new_node);
+		*head = new;
+		return (new);
 	}
 
-	current = *head;
-	while (current->next != NULL)
-		current = current->next;
+	last = *head;
+	while (last->next != NULL)
+		last = last->next;
 
-	current->next = new_node;
-
-	return (new_node);
+	last->next = new;
+	return (new);
 }
