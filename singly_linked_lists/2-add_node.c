@@ -3,11 +3,11 @@
 #include "lists.h"
 
 /**
- * add_node - adds a new node at the beginning
- * @head: pointer to the head of the list
+ * add_node - adds a node at the beginning
+ * @head: pointer to the head
  * @str: string to duplicate
  *
- * Return: address of the new node, or NULL on failure
+ * Return: new node or NULL
  */
 list_t *add_node(list_t **head, const char *str)
 {
