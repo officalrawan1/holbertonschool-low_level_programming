@@ -4,16 +4,27 @@
 #include <string.h>
 #include "store.h"
 
+/**
+ * trim_newline - Removes trailing newline
+ * @s: Input string
+ */
 static void trim_newline(char *s)
 {
     size_t n;
+
+    if (!s)
+        return;
 
     n = strlen(s);
     if (n > 0 && s[n - 1] == '\n')
         s[n - 1] = '\0';
 }
 
-static void cmd_add(store_t *st, char *id, char *uid_s, char *data_s)
+/**
+ * cmd_add - Adds a session
+ */
+static void cmd_add(store_t *st, char *id,
+                    char *uid_s, char *data_s)
 {
     unsigned int uid;
     session_t *s;
@@ -45,6 +56,9 @@ static void cmd_add(store_t *st, char *id, char *uid_s, char *data_s)
     puts("OK");
 }
 
+/**
+ * cmd_get - Gets a session
+ */
 static void cmd_get(store_t *st, char *id)
 {
     session_t *s;
@@ -68,6 +82,9 @@ static void cmd_get(store_t *st, char *id)
            (unsigned long)s->data_len);
 }
 
+/**
+ * cmd_set - Updates session data
+ */
 static void cmd_set(store_t *st, char *id, char *data_s)
 {
     session_t *s;
@@ -85,7 +102,8 @@ static void cmd_set(store_t *st, char *id, char *data_s)
         return;
     }
 
-    if (!session_set_data(s, (const unsigned char *)data_s,
+    if (!session_set_data(s,
+                          (const unsigned char *)data_s,
                           strlen(data_s)))
     {
         puts("NO");
@@ -95,6 +113,9 @@ static void cmd_set(store_t *st, char *id, char *data_s)
     puts("OK");
 }
 
+/**
+ * cmd_del - Deletes a session
+ */
 static void cmd_del(store_t *st, char *id)
 {
     if (!id)
@@ -112,6 +133,9 @@ static void cmd_del(store_t *st, char *id)
     puts("OK");
 }
 
+/**
+ * main - Command-driven secure store
+ */
 int main(void)
 {
     store_t st;
