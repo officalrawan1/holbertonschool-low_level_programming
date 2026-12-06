@@ -1,24 +1,14 @@
-#include <stddef.h>
+
 #include <stdlib.h>
 #include <string.h>
 #include "store.h"
 
-/**
- * store_init - Initializes the store
- * @st: Store to initialize
- */
 void store_init(store_t *st)
 {
     if (st)
         st->head = NULL;
 }
 
-/**
- * node_create - Creates a store node
- * @s: Session to store
- *
- * Return: New node or NULL
- */
 static node_t *node_create(session_t *s)
 {
     node_t *n;
@@ -33,17 +23,10 @@ static node_t *node_create(session_t *s)
     return (n);
 }
 
-/**
- * store_add - Adds a session to the store
- * @st: Store
- * @s: Session to add
- *
- * Return: 1 on success, 0 on failure
- */
 int store_add(store_t *st, session_t *s)
 {
-    node_t *n;
     node_t *cur;
+    node_t *n;
 
     if (!st || !s || !s->id)
         return (0);
@@ -54,6 +37,7 @@ int store_add(store_t *st, session_t *s)
         if (cur->sess && cur->sess->id &&
             strcmp(cur->sess->id, s->id) == 0)
             return (0);
+
         cur = cur->next;
     }
 
@@ -67,13 +51,6 @@ int store_add(store_t *st, session_t *s)
     return (1);
 }
 
-/**
- * store_get - Gets a session by ID
- * @st: Store
- * @id: Session identifier
- *
- * Return: Session or NULL
- */
 session_t *store_get(store_t *st, const char *id)
 {
     node_t *cur;
@@ -94,14 +71,6 @@ session_t *store_get(store_t *st, const char *id)
     return (NULL);
 }
 
-/**
- * store_delete - Deletes a session
- * @st: Store
- * @id: Session identifier
- * @out: Optional pointer to receive deleted session
- *
- * Return: 1 if deleted, 0 otherwise
- */
 int store_delete(store_t *st, const char *id, session_t **out)
 {
     node_t *cur;
@@ -142,10 +111,6 @@ int store_delete(store_t *st, const char *id, session_t **out)
     return (0);
 }
 
-/**
- * store_destroy - Destroys the store
- * @st: Store to destroy
- */
 void store_destroy(store_t *st)
 {
     node_t *cur;
@@ -155,6 +120,7 @@ void store_destroy(store_t *st)
         return;
 
     cur = st->head;
+
     while (cur)
     {
         next = cur->next;
@@ -165,3 +131,4 @@ void store_destroy(store_t *st)
 
     st->head = NULL;
 }
+

@@ -4,25 +4,15 @@
 #include <string.h>
 #include "store.h"
 
-/**
- * trim_newline - Removes trailing newline
- * @s: Input string
- */
 static void trim_newline(char *s)
 {
     size_t n;
-
-    if (!s)
-        return;
 
     n = strlen(s);
     if (n > 0 && s[n - 1] == '\n')
         s[n - 1] = '\0';
 }
 
-/**
- * cmd_add - Adds a session
- */
 static void cmd_add(store_t *st, char *id,
                     char *uid_s, char *data_s)
 {
@@ -38,8 +28,9 @@ static void cmd_add(store_t *st, char *id,
     uid = (unsigned int)strtoul(uid_s, NULL, 10);
 
     s = session_create(id, uid,
-                       (const unsigned char *)data_s,
+                       (unsigned char *)data_s,
                        strlen(data_s));
+
     if (!s)
     {
         puts("NO");
@@ -56,9 +47,6 @@ static void cmd_add(store_t *st, char *id,
     puts("OK");
 }
 
-/**
- * cmd_get - Gets a session
- */
 static void cmd_get(store_t *st, char *id)
 {
     session_t *s;
@@ -70,6 +58,7 @@ static void cmd_get(store_t *st, char *id)
     }
 
     s = store_get(st, id);
+
     if (!s)
     {
         puts("NOTFOUND");
@@ -77,34 +66,23 @@ static void cmd_get(store_t *st, char *id)
     }
 
     printf("FOUND %s %u %lu\n",
-           s->id ? s->id : "(null)",
-           s->uid,
-           (unsigned long)s->data_len);
+           s->id, s->uid, (unsigned long)s->data_len);
 }
 
-/**
- * cmd_set - Updates session data
- */
-static void cmd_set(store_t *st, char *id, char *data_s)
+static void cmd_set(store_t *st, char *id, char *data)
 {
     session_t *s;
 
-    if (!id || !data_s)
+    if (!id || !data)
     {
         puts("NO");
         return;
     }
 
     s = store_get(st, id);
-    if (!s)
-    {
-        puts("NO");
-        return;
-    }
 
-    if (!session_set_data(s,
-                          (const unsigned char *)data_s,
-                          strlen(data_s)))
+    if (!s || !session_set_data(s,
+                (unsigned char *)data, strlen(data)))
     {
         puts("NO");
         return;
@@ -113,18 +91,9 @@ static void cmd_set(store_t *st, char *id, char *data_s)
     puts("OK");
 }
 
-/**
- * cmd_del - Deletes a session
- */
 static void cmd_del(store_t *st, char *id)
 {
-    if (!id)
-    {
-        puts("NO");
-        return;
-    }
-
-    if (!store_delete(st, id, NULL))
+    if (!id || !store_delete(st, id, NULL))
     {
         puts("NO");
         return;
@@ -133,9 +102,6 @@ static void cmd_del(store_t *st, char *id)
     puts("OK");
 }
 
-/**
- * main - Command-driven secure store
- */
 int main(void)
 {
     store_t st;
@@ -188,13 +154,9 @@ int main(void)
             puts("OK");
         }
         else if (strcmp(cmd, "EXIT") == 0)
-        {
             break;
-        }
         else
-        {
             puts("NO");
-        }
     }
 
     store_destroy(&st);
