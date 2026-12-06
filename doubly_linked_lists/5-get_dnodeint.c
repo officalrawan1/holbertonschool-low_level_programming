@@ -4,7 +4,7 @@
 /**
  * get_dnodeint_at_index - returns the node at a given index
  * @head: pointer to the head of the list
- * @index: index of the node
+ * @index: index of the node, starting from 0
  *
  * Return: pointer to the node, or NULL if not found
  */
